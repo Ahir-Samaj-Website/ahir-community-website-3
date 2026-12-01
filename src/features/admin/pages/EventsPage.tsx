@@ -1,0 +1,7 @@
+import { CalendarDays, Check, FileEdit, X } from 'lucide-react'
+import { StatusBadge } from '../components/StatusBadge'
+import type { EventStatus, ManagedEvent } from '../types'
+
+export function EventsPage({ items, onChangeStatus }: { items: ManagedEvent[], onChangeStatus: (id: number, status: EventStatus) => void }) {
+  return <><div className="admin-page-heading"><div><p className="eyebrow"><span /> Community calendar</p><h1>Events</h1><p>Publish events and monitor registrations across Vadodara.</p></div><button className="button button-solid"><CalendarDays /> Create event</button></div><section className="admin-panel admin-table-wrap"><table className="admin-table"><thead><tr><th>Event</th><th>Date and venue</th><th>Registrations</th><th>Status</th><th>Publishing</th></tr></thead><tbody>{items.map(item => <tr key={item.id}><td><strong>{item.title}</strong></td><td><strong>{item.date}</strong><small>{item.venue}</small></td><td>{item.registrations}</td><td><StatusBadge status={item.status} /></td><td><div className="admin-row-actions admin-event-actions"><button className="approve" onClick={() => onChangeStatus(item.id, 'published')} title="Publish"><Check /></button><button className="changes" onClick={() => onChangeStatus(item.id, 'draft')} title="Move to draft"><FileEdit /></button><button className="reject" onClick={() => onChangeStatus(item.id, 'cancelled')} title="Cancel"><X /></button></div></td></tr>)}</tbody></table></section></>
+}

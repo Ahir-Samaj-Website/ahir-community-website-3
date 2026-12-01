@@ -1,0 +1,10 @@
+import { BadgeCheck, Ban, RotateCcw, Search } from 'lucide-react'
+import { useState } from 'react'
+import { StatusBadge } from '../components/StatusBadge'
+import type { ManagedMember } from '../types'
+
+export function MembersPage({ items, onToggleStatus, onToggleVerification }: { items: ManagedMember[], onToggleStatus: (id: number) => void, onToggleVerification: (id: number) => void }) {
+  const [query, setQuery] = useState('')
+  const filtered = items.filter(item => `${item.name} ${item.area} ${item.profession}`.toLowerCase().includes(query.toLowerCase()))
+  return <><div className="admin-page-heading"><div><p className="eyebrow"><span /> Directory management</p><h1>Members</h1><p>Verify profiles, review directory information and manage member access.</p></div></div><div className="admin-toolbar"><label><Search /><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search members…" /></label><span>{filtered.length} members</span></div><section className="admin-panel admin-table-wrap"><table className="admin-table"><thead><tr><th>Member</th><th>Area</th><th>Profession</th><th>Joined</th><th>Verification</th><th>Status</th><th>Actions</th></tr></thead><tbody>{filtered.map(item => <tr key={item.id}><td><strong>{item.name}</strong></td><td>{item.area}</td><td>{item.profession}</td><td>{item.joinedAt}</td><td><button className={item.verified ? 'admin-verified' : 'admin-unverified'} onClick={() => onToggleVerification(item.id)}><BadgeCheck /> {item.verified ? 'Verified' : 'Verify profile'}</button></td><td><StatusBadge status={item.status} /></td><td><button className="admin-text-action" onClick={() => onToggleStatus(item.id)}>{item.status === 'active' ? <><Ban /> Suspend</> : <><RotateCcw /> Restore</>}</button></td></tr>)}</tbody></table></section></>
+}
